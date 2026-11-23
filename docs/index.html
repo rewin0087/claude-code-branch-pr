@@ -35,7 +35,7 @@
  "url": "https://rewin0087.github.io/claude-code-branch-pr/",
  "downloadUrl": "https://github.com/rewin0087/claude-code-branch-pr",
  "codeRepository": "https://github.com/rewin0087/claude-code-branch-pr",
- "softwareVersion": "1.1.0",
+ "softwareVersion": "1.1.1",
  "license": "https://opensource.org/licenses/MIT",
  "isAccessibleForFree": true,
  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
@@ -231,11 +231,13 @@ footer .wrap { display: flex; gap: 18px; flex-wrap: wrap; justify-content: space
       <div class="pane on" id="p1" role="tabpanel">
         <div class="cmd"><span class="p">›</span><code>/plugin marketplace add rewin0087/claude-code-branch-pr</code><button class="copy">Copy</button></div>
         <div class="cmd"><span class="p">›</span><code>/plugin install branch-pr@rewin0087-branch-pr</code><button class="copy">Copy</button></div>
-        <div class="note">Then run <code>/branch-pr:branch-pr</code> on a feature branch.</div>
+        <div class="note">From a shell: <code>claude plugin marketplace add rewin0087/claude-code-branch-pr &amp;&amp; claude plugin install branch-pr@rewin0087-branch-pr</code></div>
+        <div class="note">Then run <code>/branch-pr:branch-pr</code> on a feature branch. Update with <code>claude plugin update branch-pr@rewin0087-branch-pr</code>.</div>
       </div>
       <div class="pane" id="p2" role="tabpanel">
         <div class="cmd"><span class="p">$</span><code>git clone https://github.com/rewin0087/claude-code-branch-pr.git ~/.claude/skills/branch-pr</code><button class="copy">Copy</button></div>
-        <div class="note">Then run <code>/branch-pr</code> in any repo. Update with <code>git -C ~/.claude/skills/branch-pr pull</code>.</div>
+        <div class="note">Then run <code>/branch-pr</code> in any repo. For one project only, clone into <code>&lt;repo&gt;/.claude/skills/branch-pr</code>. Update with <code>git -C ~/.claude/skills/branch-pr pull</code>.</div>
+        <div class="note">Needs <code>git</code> and Python 3.8+ (standard library only). Optional: <code>gh</code> or <code>glab</code> for <code>--create</code>.</div>
       </div>
     </div>
     <div class="cta">

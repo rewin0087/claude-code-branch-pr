@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1
+
+- README: Claude Code setup in full (plugin install from Claude Code or a shell, update command, standalone skill for every project or one project, permissions, requirements), plus Features, Files and Contributing sections, matching /branch-review and /branch-qa.
+- Website: shell install, update and requirements notes.
+- Plugin icon (`.claude-plugin/icon.png`); `claude plugin validate` passes with no warnings.
+
 ## 1.1.0
 
 - Titles follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/#summary): `<type>(<scope>)[!]: <description>`.

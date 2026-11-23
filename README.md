@@ -16,7 +16,60 @@ Plus a [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/#sum
 
 ![A pull request description written by /branch-pr: a Conventional Commits title, then Overview, Changes, Caveats and QA test scenarios](docs/images/pr-rendered.png)
 
+## Features
+
+- **Branch-aware.** Diffs the branch against its base (auto-detected: origin's HEAD, main, master, develop), including uncommitted and untracked work, and reads every commit message for the intent.
+- **Checked against the requirements.** Paste the ticket after the command, or pass a file, URL or ticket id. Each requirement is mapped to the change; anything not done becomes a caveat.
+- **Conventional Commits title.** `type(scope): description`, with the type and scope suggested from your commits and changed files, and `!` for breaking changes.
+- **Caveats that matter.** Migrations, env vars, feature flags, new dependencies, routes, removed public code, deleted tests, TODOs and debug output are flagged by the scripts, then checked against the code by Claude.
+- **Short QA test scenarios.** A checklist covering the success path, validation, failures, edge cases and one regression check.
+- **Your template, filled.** Uses the repo's own GitHub PR or GitLab MR template when it has one.
+- **Copy and paste.** Raw Markdown in the chat, saved to `.branch-pr/PR_DESCRIPTION.md` and copied to your clipboard, plus the `gh pr create` / `glab mr create` command.
+- **Checked before you paste.** Sections, title format, the platform's size limit, secret-looking values, placeholders and local paths.
+- **GitHub, GitLab, Bitbucket and Azure DevOps.** Detected from `origin`: "pull request" or "merge request", and the right size limit.
+
+## Install
+
+### As a Claude Code plugin (recommended)
+
+In Claude Code:
+
+```text
+/plugin marketplace add rewin0087/claude-code-branch-pr
+/plugin install branch-pr@rewin0087-branch-pr
+```
+
+From a shell: `claude plugin marketplace add rewin0087/claude-code-branch-pr && claude plugin install branch-pr@rewin0087-branch-pr`.
+
+Claude Code namespaces plugin commands, so the plugin runs as **`/branch-pr:branch-pr`**. Update it with `claude plugin update branch-pr@rewin0087-branch-pr`.
+
+### As a standalone skill (plain `/branch-pr`)
+
+If you'd rather type `/branch-pr`, clone it as a skill. For every project:
+
+```bash
+git clone https://github.com/rewin0087/claude-code-branch-pr.git ~/.claude/skills/branch-pr
+```
+
+Or for one project only (available when you start `claude` in that project):
+
+```bash
+git clone https://github.com/rewin0087/claude-code-branch-pr.git <repo>/.claude/skills/branch-pr
+```
+
+Update with `git -C ~/.claude/skills/branch-pr pull`.
+
+> Claude Code looks for project skills from the folder where you start it up to that repo's root, and `/branch-pr` describes the repo you start it in. If you work across several repos, install it globally so it's available in each one.
+
+### Permissions
+
+The skill pre-approves only what it needs to read your branch: its own two scripts (`collect.py`, `finalize.py`), read-only git commands (`git diff`, `log`, `show`, `status`, `grep`, `rev-parse`, `ls-files`), and writing inside `.branch-pr/`. Anything else, such as fetching a ticket URL, pushing a branch or running `gh pr create` with `--create`, asks you first.
+
+**Requirements:** Claude Code, `git`, and Python 3.8+ (standard library only). Optional: `gh` (GitHub) or `glab` (GitLab) for `--create`; a clipboard tool (`pbcopy` on macOS, `wl-copy`, `xclip` or `xsel` on Linux, `clip.exe` on Windows/WSL). Tested on macOS; Linux should work, and reports are welcome.
+
 ## Usage
+
+Plugin installs use `/branch-pr:branch-pr`; standalone installs use `/branch-pr`. Run it from the repository whose branch you want to describe.
 
 ```text
 /branch-pr
@@ -55,24 +108,17 @@ As a support agent I can refund part of an order.
 
 Nothing in your repo changes except `.branch-pr/`, which is git-ignored automatically. Nothing is pushed or opened unless you pass `--create` and confirm. The scripts use only the Python 3 standard library.
 
-## Install
-
-**As a plugin:**
+### Files
 
 ```text
-/plugin marketplace add rewin0087/claude-code-branch-pr
-/plugin install branch-pr@rewin0087-branch-pr
+SKILL.md                          the workflow Claude follows
+references/description-format.md  the title and description format, with an example
+scripts/
+  collect.py                      the branch -> .branch-pr/context.json + diff.patch
+  finalize.py                     checks the written title + description, copies it
+  prkit/                          the logic in classes, one per file (see Code layout)
+docs/                             the GitHub Pages site
 ```
-
-Then run `/branch-pr:branch-pr` (Claude Code namespaces plugin commands as `plugin:skill`).
-
-**As a personal skill:**
-
-```bash
-git clone https://github.com/rewin0087/claude-code-branch-pr ~/.claude/skills/branch-pr
-```
-
-Then run `/branch-pr` in any repo. Update with `git -C ~/.claude/skills/branch-pr pull`.
 
 ## Example output
 
@@ -93,11 +139,17 @@ Two CLIs, `scripts/collect.py` and `scripts/finalize.py`, built on the `scripts/
 | `collect/` | `Collector`, `CollectOptions`, `CollectDigest`, `OutputDir`, `Repository` |
 | `finalize/` | `Finalizer`, `FinalizeOptions`, `FinalizeDigest`, `WrittenDescription` |
 
-## Related skills
+## Related
 
 - [`/branch-review`](https://github.com/rewin0087/claude-code-review): AI code review of your branch.
 - [`/branch-qa`](https://github.com/rewin0087/claude-code-branch-qa): headless E2E and functional QA of your branch against its ticket.
 - [`/investigate`](https://rewin0087.github.io/claude-code-investigate/): trace a flow and reproduce bugs.
+
+## Contributing
+
+Issues and pull requests are welcome. If `/branch-pr` saved you time, a ⭐ on GitHub helps other developers find it.
+
+See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 ## License
 
